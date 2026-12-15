@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+
+    <!-- Soft circular purple backdrop -->
+    <path
+        android:fillColor="#EDE4FF"
+        android:pathData="M60,6A54,54 0,1 1,6,60A54,54 0,1 1,60,6Z" />
+
+    <!-- Blue outer left petal -->
+    <path
+        android:fillColor="#1E88E5"
+        android:pathData="M60,82 C36,78 24,58 28,38 C42,42 54,58 60,82 Z" />
+
+    <!-- Green outer right petal -->
+    <path
+        android:fillColor="#2E7D32"
+        android:pathData="M60,82 C84,78 96,58 92,38 C78,42 66,58 60,82 Z" />
+
+    <!-- Pink inner left petal -->
+    <path
+        android:fillColor="#EC407A"
+        android:pathData="M60,82 C44,68 40,46 46,28 C55,38 59,58 60,82 Z" />
+
+    <!-- Pink inner right petal -->
+    <path
+        android:fillColor="#F06292"
+        android:pathData="M60,82 C76,68 80,46 74,28 C65,38 61,58 60,82 Z" />
+
+    <!-- Purple center bud -->
+    <path
+        android:fillColor="#6A1B9A"
+        android:pathData="M60,82 C52,66 52,44 60,22 C68,44 68,66 60,82 Z" />
+
+    <!-- Green base stem/leaf -->
+    <path
+        android:fillColor="#2E7D32"
+        android:pathData="M42,88 Q60,96 78,88 Q60,102 42,88 Z" />
+
+</vector>

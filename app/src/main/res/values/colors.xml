@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_lavender">#F5F0FF</color>
+    <color name="surface_white">#FFFFFF</color>
+    <color name="card_stroke">#E1D5FA</color>
+
+    <color name="brand_purple">#6A1B9A</color>
+    <color name="brand_purple_light">#9C27B0</color>
+    <color name="accent_pink">#EC407A</color>
+    <color name="accent_blue">#1E88E5</color>
+    <color name="accent_green">#2E7D32</color>
+
+    <color name="text_dark">#241436</color>
+    <color name="text_muted">#5E4B73</color>
+    <color name="text_hint">#8E7CA3</color>
+    <color name="danger_red">#C62828</color>
+    <color name="white">#FFFFFF</color>
+</resources>
