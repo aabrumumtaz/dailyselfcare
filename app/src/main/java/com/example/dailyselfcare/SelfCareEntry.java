@@ -1,6 +1,7 @@
 package com.example.dailyselfcare;
 
 import androidx.room.Entity;
+import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
 
 import java.text.SimpleDateFormat;
@@ -17,6 +18,9 @@ public class SelfCareEntry {
     private String note;
     private long timestamp;
     private boolean isCompleted;
+
+    @Ignore
+    private String firestoreId;
 
     public SelfCareEntry(String title, String note, long timestamp, boolean isCompleted) {
         this.title = title;
@@ -63,6 +67,14 @@ public class SelfCareEntry {
 
     public void setCompleted(boolean completed) {
         isCompleted = completed;
+    }
+
+    public String getFirestoreId() {
+        return firestoreId;
+    }
+
+    public void setFirestoreId(String firestoreId) {
+        this.firestoreId = firestoreId;
     }
 
     public String getFormattedDate() {

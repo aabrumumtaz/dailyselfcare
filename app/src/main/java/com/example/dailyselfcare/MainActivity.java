@@ -9,6 +9,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.example.dailyselfcare.databinding.ActivityMainBinding;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 
 import java.util.List;
 import java.util.concurrent.ExecutorService;
@@ -27,14 +29,26 @@ public class MainActivity extends AppCompatActivity {
         setContentView(binding.getRoot());
 
         SharedPreferences prefs = getSharedPreferences(LoginActivity.PREFS_NAME, MODE_PRIVATE);
-        String email = prefs.getString(LoginActivity.KEY_USER_EMAIL, "");
-        if (!email.isEmpty()) {
-            binding.tvHeaderSubtitle.setText("Signed in as " + email);
+        FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
+
+        String email;
+        if (currentUser != null && currentUser.getEmail() != null && !currentUser.getEmail().isEmpty()) {
+            email = currentUser.getEmail();
+        } else {
+            email = prefs.getString(LoginActivity.KEY_USER_EMAIL, "Demo User");
         }
 
+        binding.tvHeaderSubtitle.setText("Signed in as " + email);
+
         binding.btnLogout.setOnClickListener(v -> {
-            prefs.edit().putBoolean(LoginActivity.KEY_LOGGED_IN, false).apply();
+            FirebaseAuth.getInstance().signOut();
+            prefs.edit()
+                    .putBoolean(LoginActivity.KEY_LOGGED_IN, false)
+                    .remove(LoginActivity.KEY_USER_EMAIL)
+                    .apply();
+
             Intent intent = new Intent(MainActivity.this, LoginActivity.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(intent);
             finish();
         });

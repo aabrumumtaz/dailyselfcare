@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1052609102113",
+    "project_id": "dailyselfcare-75d30",
+    "storage_bucket": "dailyselfcare-75d30.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1052609102113:android:4e67baeb9ff733a58ebe60",
+        "android_client_info": {
+          "package_name": "com.example.dailyselfcare"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC5VpQrvOJor7VyunagpH0MhmlvYfbbzcw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -6,7 +6,12 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.dailyselfcare.databinding.ActivityAddEntryBinding;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.FirebaseFirestore;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -14,12 +19,15 @@ public class AddEntryActivity extends AppCompatActivity {
 
     private ActivityAddEntryBinding binding;
     private final ExecutorService executorService = Executors.newSingleThreadExecutor();
+    private FirebaseFirestore firestore;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         binding = ActivityAddEntryBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+
+        firestore = FirebaseFirestore.getInstance();
 
         binding.btnPresetHydrate.setOnClickListener(v -> {
             binding.etEntryTitle.setText("Drink 8 glasses of water");
@@ -57,22 +65,42 @@ public class AddEntryActivity extends AppCompatActivity {
 
         binding.btnSaveEntry.setEnabled(false);
 
-        SelfCareEntry newEntry = new SelfCareEntry(
-                title,
-                note,
-                System.currentTimeMillis(),
-                false
-        );
+        long now = System.currentTimeMillis();
+        SelfCareEntry newEntry = new SelfCareEntry(title, note, now, false);
 
         executorService.execute(() -> {
-            AppDatabase.getInstance(getApplicationContext())
+            long localId = AppDatabase.getInstance(getApplicationContext())
                     .selfCareDao()
                     .insertEntry(newEntry);
 
-            runOnUiThread(() -> {
-                Toast.makeText(this, "Entry saved", Toast.LENGTH_SHORT).show();
-                finish();
-            });
+            FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
+            if (currentUser != null) {
+                Map<String, Object> entryMap = new HashMap<>();
+                entryMap.put("localId", localId);
+                entryMap.put("title", title);
+                entryMap.put("note", note);
+                entryMap.put("timestamp", now);
+                entryMap.put("completed", false);
+                entryMap.put("userEmail", currentUser.getEmail());
+
+                firestore.collection("users")
+                        .document(currentUser.getUid())
+                        .collection("entries")
+                        .add(entryMap)
+                        .addOnSuccessListener(docRef -> runOnUiThread(() -> {
+                            Toast.makeText(this, "Saved to Room & Firestore", Toast.LENGTH_SHORT).show();
+                            finish();
+                        }))
+                        .addOnFailureListener(e -> runOnUiThread(() -> {
+                            Toast.makeText(this, "Firestore Error: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                            finish();
+                        }));
+            } else {
+                runOnUiThread(() -> {
+                    Toast.makeText(this, "Entry saved (Demo / Offline mode)", Toast.LENGTH_SHORT).show();
+                    finish();
+                });
+            }
         });
     }
 
