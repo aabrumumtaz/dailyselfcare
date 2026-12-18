@@ -1,4 +1,5 @@
 package com.example.dailyselfcare;
+// Wedora Home Dashboard: handles countdown, progress cards, and navigation.
 
 import android.content.Intent;
 import android.content.SharedPreferences;
